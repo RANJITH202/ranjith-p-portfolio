@@ -1,110 +1,419 @@
-import { useState, useRef, useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 const projects = [
   {
-    icon:'🐾', name:'Perky Pet', org:'AI Pet Health App',
-    video:'/videos/perky-pet.mp4',
-    desc:'AI-powered pet health & wellness platform with PerkyBot assistant, voice I/O, multi-provider OAuth, FL Chart analytics, and Flutter Map for vet locations.',
-    tags:['Flutter','BLoC','Firebase','OpenTelemetry','GoRouter','Dio'],
+    no: '01',
+    category: 'AI · Health & Wellness',
+    accent: '#4EA8FF',
+    glow: 'radial-gradient(circle,#4EA8FF,transparent 70%)',
+    name: 'Perky Pet',
+    tagline: 'AI-powered pet health & wellness app',
+    screen: { type: 'video', src: '/videos/perky-pet.mp4' },
+    description:
+      'Built from scratch on Clean Architecture, featuring PerkyBot — an AI chat assistant with streaming responses, voice, and rich attachments.',
+    highlights: [
+      'PerkyBot AI chat: streaming responses, speech-to-text, text-to-speech, file attachments',
+      'OAuth login, JWT/Dio interceptors, Firebase Analytics & Crashlytics, OpenTelemetry',
+      'Maps, charts, staging/production flavors, and App Store / Play Store deployments',
+    ],
+    stack: ['Flutter', 'Dart', 'Firebase', 'Bloc/Cubit', 'Clean Architecture', 'OpenTelemetry'],
+    cols: '1fr 1.1fr',
+    mediaOrder: 1,
+    textOrder: 2,
   },
   {
-    icon:'🏦', name:'ABCD Super App', org:'Aditya Birla Capital',
-    video:'/videos/perky-pet.mp4',
-    desc:'Enterprise cross-platform super app with Razorpay payments, barcode scanning, location services, and Firestore. Delivered across Android, iOS & Web.',
-    tags:['Flutter','Razorpay','Firebase','SQLite','Provider','GoRouter'],
+    no: '02',
+    category: 'Retail · Commerce',
+    accent: '#8B7CF6',
+    glow: 'radial-gradient(circle,#8B7CF6,transparent 70%)',
+    name: 'AAFES — Shop My Exchange',
+    tagline: 'Commerce app migration & optimization',
+    screen: { type: 'mock', kind: 'commerce', title: 'Shop My Exchange' },
+    description:
+      'Migrated a FlutterFlow codebase to Clean Architecture, then hardened it for scale — cutting app size by more than half and improving speed significantly.',
+    highlights: [
+      'Migrated FlutterFlow code to Clean Architecture with GoRouter / shell routing',
+      'Barcode scanning, location services, Firestore analytics, adaptive UI',
+      'Multi-environment flavors, UAT and store releases — app size reduced by 50%+',
+    ],
+    stack: ['Flutter', 'Dart', 'CommerceTools', 'Braze', 'Bloc/Cubit', 'GoRouter'],
+    cols: '1.1fr 1fr',
+    mediaOrder: 2,
+    textOrder: 1,
   },
   {
-    icon:'🛒', name:'Shop My Exchange', org:'AAFES – US Military',
-    video:'/videos/perky-pet.mp4',
-    desc:'Refactored FlutterFlow app to Clean Architecture. 30x performance boost, app size cut by 50%+. Deployed to App Store & Play Store across 4 environments.',
-    tags:['Flutter','Clean Arch','Material 4','Commerce Tools','Braze'],
+    no: '03',
+    category: 'Fintech · Super App',
+    accent: '#67E8F9',
+    glow: 'radial-gradient(circle,#67E8F9,transparent 70%)',
+    name: 'Aditya Birla Capital',
+    tagline: 'Super app module development',
+    screen: { type: 'mock', kind: 'fintech', title: 'ABC Super App' },
+    description:
+      'Integrated modules into an Android / iOS / Web super app with payments, maps, and secure session handling across multiple environments.',
+    highlights: [
+      'Razorpay payments, Google Maps, barcode scanning, Firebase Cloud Storage zip upload',
+      'Session handling, responsive UI, Provider state management, GoRouter navigation',
+      'Performance improvements and multi-environment deployments',
+    ],
+    stack: ['Flutter', 'Dart', 'Razorpay', 'Firebase', 'Provider', 'GoRouter'],
+    cols: '1fr 1.1fr',
+    mediaOrder: 1,
+    textOrder: 2,
   },
   {
-    icon:'🚚', name:'DeLytix MGT', org:'Logistics Platform',
-    video:'/videos/perky-pet.mp4',
-    desc:'Real-time logistics management app with Google Maps SDK, barcode scanning for product tracking, and live delivery notifications for teams.',
-    tags:['Flutter','Dio','Google Maps','WebSocket'],
+    no: '04',
+    category: 'Logistics · Operations',
+    accent: '#4EFF9F',
+    glow: 'radial-gradient(circle,#4EFF9F,transparent 70%)',
+    name: 'DeLytix MGT',
+    tagline: 'Logistics management app',
+    screen: { type: 'mock', kind: 'logistics', title: 'DeLytix MGT' },
+    description:
+      'Developed from scratch for logistics facility views and operational monitoring — map-based, server-driven, and built for delivery & management teams.',
+    highlights: [
+      'Facility views, map-based locations and customized Google Maps markers',
+      'Server-driven details, APIs, barcode scanning and real-time notifications',
+      'Operational monitoring for delivery and management teams',
+    ],
+    stack: ['Flutter', 'Dart', 'Dio', 'WebView', 'Google Maps'],
+    cols: '1.1fr 1fr',
+    mediaOrder: 2,
+    textOrder: 1,
   },
 ]
 
-function PhoneShell({ videoSrc, playing, onPlay }) {
-  const vidRef = useRef(null)
-
-  useEffect(() => {
-    if (!vidRef.current) return
-    vidRef.current.pause()
-    vidRef.current.load()
-  }, [videoSrc])
-
-  const handlePlay = () => {
-    onPlay()
-    vidRef.current?.play()
+// A styled in-phone app-screen mockup, tinted by the project's accent, used
+// where a real screen recording isn't available.
+function MockScreen({ kind, title, accent }) {
+  const rgba = (a) => {
+    const n = parseInt(accent.slice(1), 16)
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`
   }
+  const card = (h, w = '100%') => (
+    <div
+      style={{
+        height: h,
+        width: w,
+        borderRadius: '12px',
+        background: 'rgba(255,255,255,.03)',
+        border: '1px solid rgba(255,255,255,.05)',
+      }}
+    />
+  )
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        background: `radial-gradient(120% 60% at 50% 0,${rgba(0.18)},transparent 60%),linear-gradient(180deg,#0a1020,#0a0d16)`,
+        padding: '54px 18px 26px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '12px',
+        fontFamily: "'Space Grotesk',sans-serif",
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div
+          style={{
+            width: '34px',
+            height: '34px',
+            borderRadius: '10px',
+            background: `linear-gradient(140deg,${accent},${rgba(0.4)})`,
+            boxShadow: `0 6px 18px ${rgba(0.45)}`,
+          }}
+        />
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#EDEEF2' }}>{title}</div>
+          <div style={{ fontSize: '10px', color: rgba(1) }}>● live</div>
+        </div>
+      </div>
 
-  const handleEnded = () => onPlay(false)
+      {kind === 'fintech' && (
+        <div
+          style={{
+            borderRadius: '14px',
+            padding: '16px',
+            background: `linear-gradient(135deg,${rgba(0.9)},${rgba(0.5)})`,
+            color: '#05060A',
+          }}
+        >
+          <div style={{ fontSize: '10px', opacity: 0.75 }}>Balance</div>
+          <div style={{ fontSize: '22px', fontWeight: 700 }}>₹ 84,250</div>
+        </div>
+      )}
 
-  // live clock
-  const [time, setTime] = useState(() => {
-    const n = new Date()
-    return `${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`
-  })
+      {kind === 'logistics' && (
+        <div
+          style={{
+            height: '120px',
+            borderRadius: '14px',
+            background: `repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px),${rgba(0.12)}`,
+            border: '1px solid rgba(255,255,255,.06)',
+            position: 'relative',
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              left: '30%',
+              top: '40%',
+              width: '12px',
+              height: '12px',
+              borderRadius: '50%',
+              background: accent,
+              boxShadow: `0 0 14px ${accent}`,
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              left: '64%',
+              top: '62%',
+              width: '10px',
+              height: '10px',
+              borderRadius: '50%',
+              background: accent,
+              boxShadow: `0 0 12px ${accent}`,
+            }}
+          />
+        </div>
+      )}
+
+      {kind === 'commerce' && (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+          {[0, 1, 2, 3].map((i) => (
+            <div
+              key={i}
+              style={{
+                borderRadius: '12px',
+                overflow: 'hidden',
+                background: 'rgba(255,255,255,.03)',
+                border: '1px solid rgba(255,255,255,.05)',
+              }}
+            >
+              <div style={{ height: '58px', background: rgba(0.14) }} />
+              <div style={{ padding: '8px' }}>
+                <div
+                  style={{ height: '6px', width: '70%', borderRadius: '4px', background: 'rgba(255,255,255,.12)' }}
+                />
+                <div
+                  style={{ height: '6px', width: '40%', borderRadius: '4px', background: rgba(0.6), marginTop: '6px' }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {card('14px', '85%')}
+      {card('14px', '60%')}
+      <div style={{ flex: 1 }} />
+      <div
+        style={{
+          height: '46px',
+          borderRadius: '14px',
+          background: 'rgba(255,255,255,.04)',
+          border: '1px solid rgba(255,255,255,.06)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-around',
+        }}
+      >
+        {[0.9, 0.4, 0.4, 0.4].map((o, i) => (
+          <div key={i} style={{ width: '18px', height: '18px', borderRadius: '6px', background: rgba(o) }} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Phone({ project }) {
+  const vidRef = useRef(null)
+  // Autoplay the screen recording only while the phone is in view.
   useEffect(() => {
-    const t = setInterval(() => {
-      const n = new Date()
-      setTime(`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`)
-    }, 10000)
-    return () => clearInterval(t)
+    const v = vidRef.current
+    if (!v) return
+    const io = new IntersectionObserver(
+      (ents) => ents.forEach((e) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())),
+      { threshold: 0.35 }
+    )
+    io.observe(v)
+    return () => io.disconnect()
   }, [])
 
   return (
-    <div style={{width:'260px',flexShrink:0}}>
-      <div style={{
-        background:'linear-gradient(160deg,#2a2a3e,#1a1a28)',
-        borderRadius:'48px', padding:'13px',
-        border:'1.5px solid rgba(255,255,255,0.12)',
-        boxShadow:'0 0 0 1px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06),0 40px 80px rgba(0,0,0,0.6)',
-        position:'relative',
-      }}>
-        {/* volume button */}
-        <div style={{position:'absolute',left:'-4px',top:'90px',width:'4px',height:'36px',background:'#1e1e2e',borderRadius:'3px 0 0 3px',border:'1px solid rgba(255,255,255,0.06)'}}/>
-        {/* power button */}
-        <div style={{position:'absolute',right:'-4px',top:'110px',width:'4px',height:'56px',background:'#1e1e2e',borderRadius:'0 3px 3px 0',border:'1px solid rgba(255,255,255,0.06)'}}/>
-
-        <div style={{background:'#000',borderRadius:'36px',overflow:'hidden',position:'relative',aspectRatio:'9/19.5'}}>
-          {/* dynamic island */}
-          <div style={{position:'absolute',top:'10px',left:'50%',transform:'translateX(-50%)',width:'88px',height:'26px',background:'#0d0d14',borderRadius:'20px',zIndex:10,display:'flex',alignItems:'center',justifyContent:'center'}}>
-            <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#1a1a1a',border:'1.5px solid #2a2a2a'}}/>
-          </div>
-
-          {/* status bar */}
-          <div style={{position:'absolute',top:0,left:0,right:0,height:'44px',display:'flex',alignItems:'flex-start',justifyContent:'space-between',padding:'8px 18px 0',fontSize:'10px',fontWeight:600,color:'rgba(255,255,255,0.75)',zIndex:9,background:'linear-gradient(to bottom,rgba(0,0,0,0.5),transparent)'}}>
-            <span>{time}</span>
-            <div style={{display:'flex',gap:'5px',alignItems:'center'}}>
-              {/* signal */}
-              <svg width="13" height="10" viewBox="0 0 14 10" fill="rgba(255,255,255,0.75)"><rect x="0" y="4" width="2" height="6" rx="1"/><rect x="3" y="2.5" width="2" height="7.5" rx="1"/><rect x="6" y="1" width="2" height="9" rx="1"/><rect x="9" y="0" width="2" height="10" rx="1"/></svg>
-              {/* wifi */}
-              <svg width="13" height="10" viewBox="0 0 20 14" fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth="1.5"><path d="M1 4.5C4.5 1 9 0 10 0s5.5 1 9 4.5"/><path d="M3.5 7C6 4.5 8 3.5 10 3.5S14 4.5 16.5 7"/><path d="M6.5 9.5C8 8 9 7.5 10 7.5s2 .5 3.5 2"/><circle cx="10" cy="12" r="1.5" fill="rgba(255,255,255,0.75)" stroke="none"/></svg>
-              {/* battery */}
-              <svg width="20" height="10" viewBox="0 0 22 10" fill="none"><rect x="0.5" y="0.5" width="18" height="9" rx="2.5" stroke="rgba(255,255,255,0.75)"/><rect x="2" y="2" width="13" height="6" rx="1.5" fill="rgba(255,255,255,0.75)"/><path d="M20 3.5v3c.8-.4 1.3-1 1.3-1.5S20.8 3.9 20 3.5z" fill="rgba(255,255,255,0.75)"/></svg>
-            </div>
-          </div>
-
-          {/* play overlay */}
-          {!playing && (
-            <div onClick={handlePlay} style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.45)',zIndex:8,cursor:'pointer'}}>
-              <div style={{width:'56px',height:'56px',borderRadius:'50%',background:'rgba(124,106,247,0.9)',display:'flex',alignItems:'center',justifyContent:'center'}}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-          )}
-
-          <video ref={vidRef} src={videoSrc} muted playsInline preload="metadata"
-            onEnded={handleEnded}
-            style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}
+    <div style={{ order: project.mediaOrder, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ position: 'relative' }}>
+        <div
+          style={{
+            position: 'absolute',
+            inset: '-40px',
+            borderRadius: '60px',
+            background: project.glow,
+            filter: 'blur(50px)',
+            opacity: 0.55,
+            zIndex: 0,
+          }}
+        />
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            width: '270px',
+            height: '560px',
+            borderRadius: '44px',
+            padding: '11px',
+            background: 'linear-gradient(160deg,#20242e,#0b0d13)',
+            boxShadow: '0 40px 90px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.08)',
+            animation: 'floaty 7s ease-in-out infinite',
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              top: '26px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '96px',
+              height: '26px',
+              background: '#05060A',
+              borderRadius: '0 0 16px 16px',
+              zIndex: 3,
+            }}
           />
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              borderRadius: '34px',
+              overflow: 'hidden',
+              background: '#0b0d13',
+            }}
+          >
+            {project.screen.type === 'video' ? (
+              <video
+                ref={vidRef}
+                src={project.screen.src}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            ) : (
+              <MockScreen kind={project.screen.kind} title={project.screen.title} accent={project.accent} />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
-          {/* home bar */}
-          <div style={{position:'absolute',bottom:'8px',left:'50%',transform:'translateX(-50%)',width:'90px',height:'4px',background:'rgba(255,255,255,0.3)',borderRadius:'3px',zIndex:10}}/>
+function ProjectRow({ project }) {
+  return (
+    <div
+      data-reveal
+      className="two-col"
+      style={{
+        display: 'grid',
+        gridTemplateColumns: project.cols,
+        gap: 'clamp(30px,5vw,70px)',
+        alignItems: 'center',
+      }}
+    >
+      <Phone project={project} />
+
+      <div style={{ order: project.textOrder }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+          <span
+            style={{
+              fontFamily: "'Space Grotesk',sans-serif",
+              fontSize: '13px',
+              fontWeight: 600,
+              color: project.accent,
+            }}
+          >
+            {project.no}
+          </span>
+          <span style={{ height: '1px', width: '34px', background: project.accent, opacity: 0.5 }} />
+          <span
+            style={{ fontSize: '12px', letterSpacing: '.14em', textTransform: 'uppercase', color: '#6b6f7d' }}
+          >
+            {project.category}
+          </span>
+        </div>
+        <h3
+          style={{
+            fontFamily: "'Space Grotesk',sans-serif",
+            fontSize: 'clamp(24px,3vw,36px)',
+            fontWeight: 600,
+            letterSpacing: '-.01em',
+            lineHeight: 1.08,
+            marginBottom: '8px',
+          }}
+        >
+          {project.name}
+        </h3>
+        <div
+          style={{
+            fontSize: '14px',
+            color: project.accent,
+            fontFamily: "'JetBrains Mono',monospace",
+            marginBottom: '18px',
+          }}
+        >
+          {project.tagline}
+        </div>
+        <p style={{ fontSize: '15.5px', lineHeight: 1.7, color: '#9a9db0', marginBottom: '22px' }}>
+          {project.description}
+        </p>
+
+        <div style={{ marginBottom: '22px' }}>
+          <div
+            style={{
+              fontSize: '11.5px',
+              letterSpacing: '.14em',
+              textTransform: 'uppercase',
+              color: '#6b6f7d',
+              marginBottom: '11px',
+            }}
+          >
+            Highlights
+          </div>
+          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '9px' }}>
+            {project.highlights.map((hi, i) => (
+              <li
+                key={i}
+                style={{ display: 'flex', gap: '11px', fontSize: '14.5px', lineHeight: 1.5, color: '#c9cbd6' }}
+              >
+                <span style={{ color: project.accent, flexShrink: 0, marginTop: '1px' }}>▹</span>
+                <span>{hi}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              style={{
+                padding: '6px 13px',
+                borderRadius: '8px',
+                border: '1px solid rgba(255,255,255,.09)',
+                background: 'rgba(255,255,255,.02)',
+                fontSize: '12.5px',
+                fontFamily: "'JetBrains Mono',monospace",
+                color: '#c9cbd6',
+              }}
+            >
+              {tech}
+            </span>
+          ))}
         </div>
       </div>
     </div>
@@ -112,54 +421,57 @@ function PhoneShell({ videoSrc, playing, onPlay }) {
 }
 
 export default function Projects() {
-  const [active, setActive] = useState(0)
-  const [playing, setPlaying] = useState(false)
-
-  const select = (i) => {
-    setActive(i)
-    setPlaying(false)
-  }
-
-  const p = projects[active]
-
   return (
-    <section id="projects">
-      <div className="section-label">Work</div>
-      <h2 className="section-title">Featured <span>Projects</span></h2>
-
-      <div style={{display:'flex',gap:'52px',alignItems:'center',flexWrap:'wrap',justifyContent:'center'}}>
-        <PhoneShell videoSrc={p.video} playing={playing} onPlay={(v=true) => setPlaying(v)} />
-
-        <div style={{flex:1,minWidth:'280px',maxWidth:'400px'}}>
-          <div style={{display:'flex',flexDirection:'column',gap:'12px'}}>
-            {projects.map((proj, i) => (
-              <div key={i} onClick={() => select(i)} style={{
-                background: i===active ? 'rgba(124,106,247,0.08)' : 'var(--bg2)',
-                border: `1px solid ${i===active ? 'var(--accent)' : 'rgba(255,255,255,0.06)'}`,
-                borderRadius:'14px', padding:'16px 20px', cursor:'pointer',
-                display:'flex', alignItems:'center', gap:'14px', transition:'all 0.2s'
-              }}>
-                <div style={{width:'40px',height:'40px',borderRadius:'10px',background:'rgba(255,255,255,0.04)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'20px',flexShrink:0}}>
-                  {proj.icon}
-                </div>
-                <div style={{flex:1}}>
-                  <div style={{fontSize:'14px',fontWeight:700,marginBottom:'3px'}}>{proj.name}</div>
-                  <div style={{fontSize:'11px',color:'var(--muted)'}}>{proj.org}</div>
-                </div>
-                <div style={{fontSize:'18px',color:'var(--accent)',opacity: i===active ? 1 : 0, transition:'opacity 0.2s'}}>›</div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{marginTop:'20px',background:'var(--bg2)',border:'1px solid rgba(124,106,247,0.2)',borderRadius:'14px',padding:'20px'}}>
-            <p style={{fontSize:'13px',color:'var(--muted)',lineHeight:1.7,marginBottom:'14px'}}>{p.desc}</p>
-            <div style={{display:'flex',flexWrap:'wrap',gap:'6px'}}>
-              {p.tags.map(t => (
-                <span key={t} style={{fontSize:'11px',background:'rgba(124,106,247,0.1)',color:'var(--tag-txt)',border:'1px solid rgba(124,106,247,0.2)',borderRadius:'5px',padding:'3px 9px'}}>{t}</span>
-              ))}
-            </div>
-          </div>
+    <section
+      id="work"
+      style={{
+        position: 'relative',
+        maxWidth: '1220px',
+        margin: '0 auto',
+        padding: 'clamp(80px,11vw,140px) clamp(20px,5vw,64px)',
+      }}
+    >
+      <div data-reveal style={{ marginBottom: '60px' }}>
+        <div
+          style={{
+            fontFamily: "'Space Grotesk',sans-serif",
+            fontSize: '12.5px',
+            letterSpacing: '.22em',
+            textTransform: 'uppercase',
+            color: '#4EA8FF',
+            marginBottom: '16px',
+          }}
+        >
+          (03) — Selected work
         </div>
+        <h2
+          style={{
+            fontFamily: "'Space Grotesk',sans-serif",
+            fontSize: 'clamp(30px,4.6vw,58px)',
+            fontWeight: 600,
+            letterSpacing: '-.02em',
+            lineHeight: 1.02,
+            maxWidth: '820px',
+          }}
+        >
+          Apps built, shipped, and{' '}
+          <span
+            style={{
+              fontFamily: "'Instrument Serif',serif",
+              fontStyle: 'italic',
+              fontWeight: 400,
+              color: '#8B7CF6',
+            }}
+          >
+            running in production.
+          </span>
+        </h2>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(48px,7vw,96px)' }}>
+        {projects.map((p) => (
+          <ProjectRow key={p.no} project={p} />
+        ))}
       </div>
     </section>
   )

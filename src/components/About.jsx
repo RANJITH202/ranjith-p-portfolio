@@ -1,37 +1,109 @@
-const skillGroups = [
-  { title:'Core',        color:'purple', tags:['Flutter','Dart','Clean Architecture','BLoC / Cubit','Provider','GetIt'] },
-  { title:'Integrations',color:'green',  tags:['Firebase','Google Maps API','Razorpay','Agora','REST / WebSocket','OpenTelemetry'] },
-  { title:'Tooling',     color:'gray',   tags:['Git / GitHub','Jira / Trello','Kotlin','Swift','SQLite','AWS'] },
-]
-
-const tagStyle = {
-  purple:{ background:'rgba(124,106,247,0.12)', color:'#a78bfa', border:'1px solid rgba(124,106,247,0.2)' },
-  green: { background:'rgba(56,217,169,0.1)',   color:'#38d9a9', border:'1px solid rgba(56,217,169,0.2)' },
-  gray:  { background:'rgba(255,255,255,0.04)', color:'var(--muted)', border:'1px solid var(--border)' },
-}
+const chips = ['High ownership', 'Mentoring', 'Stakeholder collaboration', 'Performance-first']
 
 export default function About() {
   return (
-    <section id="about">
-      <div className="section-label">About me</div>
-      <h2 className="section-title">Who I <span>am</span></h2>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'48px',alignItems:'start'}}>
-        <div style={{color:'var(--muted)',lineHeight:1.8,fontSize:'15px'}}>
-          <p>I'm a Flutter developer with 3+ years of hands-on experience building cross-platform mobile applications from the ground up. I thrive across the full SDLC — from requirement analysis through to App Store deployment.</p>
-          <p style={{marginTop:'16px'}}>I'm passionate about clean architecture, performance optimization, and delivering polished user experiences. I've worked in fast-paced Agile teams on everything from fintech super apps to AI-powered pet health platforms.</p>
-          <p style={{marginTop:'16px'}}>I enjoy writing maintainable, scalable code following OOP principles and design patterns — taking pride in making apps faster and smaller, not just functional.</p>
+    <section
+      id="about"
+      style={{
+        position: 'relative',
+        maxWidth: '1180px',
+        margin: '0 auto',
+        padding: 'clamp(90px,12vw,150px) clamp(20px,5vw,64px)',
+      }}
+    >
+      <div
+        className="two-col"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '.85fr 1.15fr',
+          gap: 'clamp(36px,6vw,80px)',
+          alignItems: 'start',
+        }}
+      >
+        <div data-reveal>
+          <div
+            style={{
+              fontFamily: "'Space Grotesk',sans-serif",
+              fontSize: '12.5px',
+              letterSpacing: '.22em',
+              textTransform: 'uppercase',
+              color: '#4EA8FF',
+              marginBottom: '20px',
+            }}
+          >
+            (01) — About
+          </div>
+          <div
+            style={{
+              fontFamily: "'Space Grotesk',sans-serif",
+              fontSize: 'clamp(28px,3.4vw,40px)',
+              fontWeight: 500,
+              lineHeight: 1.1,
+              letterSpacing: '-.02em',
+            }}
+          >
+            High ownership.
+            <br />
+            Clean architecture.
+            <br />
+            <span
+              style={{
+                fontFamily: "'Instrument Serif',serif",
+                fontStyle: 'italic',
+                fontWeight: 400,
+                color: '#8B7CF6',
+              }}
+            >
+              Real craft.
+            </span>
+          </div>
         </div>
-        <div style={{display:'flex',flexDirection:'column',gap:'20px'}}>
-          {skillGroups.map(g => (
-            <div key={g.title}>
-              <div style={{fontSize:'11px',fontWeight:600,textTransform:'uppercase',letterSpacing:'1.5px',color:'var(--muted)',marginBottom:'10px'}}>{g.title}</div>
-              <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
-                {g.tags.map(t => (
-                  <span key={t} style={{...tagStyle[g.color],borderRadius:'6px',padding:'4px 10px',fontSize:'12px',fontWeight:500}}>{t}</span>
-                ))}
-              </div>
-            </div>
-          ))}
+
+        <div data-reveal>
+          <p
+            style={{
+              fontSize: 'clamp(17px,1.9vw,23px)',
+              lineHeight: 1.6,
+              color: '#c9cbd6',
+              fontWeight: 300,
+              marginBottom: '26px',
+            }}
+          >
+            Flutter Developer with{' '}
+            <span style={{ color: '#EDEEF2', fontWeight: 500 }}>3+ years</span> building Android and
+            iOS applications using Flutter and Dart — from customer-facing flows to operational
+            workflows, API integrations, testing and production releases.
+          </p>
+          <p style={{ fontSize: '15.5px', lineHeight: 1.75, color: '#9a9db0', marginBottom: '22px' }}>
+            Skilled across the full SDLC: Clean Architecture, Provider / Bloc / Cubit / Riverpod
+            state management, REST APIs, WebSockets, Firebase, performance optimization,
+            Test-Driven Development, CI/CD, third-party integrations, and App&nbsp;Store /
+            Play&nbsp;Store deployments.
+          </p>
+          <p style={{ fontSize: '15.5px', lineHeight: 1.75, color: '#9a9db0', marginBottom: '34px' }}>
+            I lean on <span style={{ color: '#EDEEF2', fontWeight: 500 }}>AI-driven development
+            workflows</span> — including Claude&nbsp;Code for custom skills, agents and commands,
+            plus Model&nbsp;Context&nbsp;Protocol integrations — to boost engineering velocity.
+            Comfortable in fast-paced product teams with mentoring and close collaboration with
+            stakeholders, QA and business teams.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            {chips.map((c) => (
+              <span
+                key={c}
+                style={{
+                  padding: '8px 15px',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(255,255,255,.1)',
+                  background: 'rgba(255,255,255,.02)',
+                  fontSize: '13px',
+                  color: '#c9cbd6',
+                }}
+              >
+                {c}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
